@@ -1,0 +1,14 @@
+{% extends "learning/base.html" %}
+{% block title %}Learning library — Clearpath{% endblock %}
+{% block content %}
+<section class="page-head"><p class="eyebrow">Sourced education</p><h1>Learning library</h1>
+  <p>General information only. Each module names its source and its limits.</p></section>
+<section class="library-list">
+{% for module in modules %}
+  <article><div><p class="tag">{% if module.id in completed %}Complete{% else %}{{ module.order|stringformat:"02d" }}{% endif %}</p>
+    <h2><a href="{% url 'module-detail' module.slug %}">{{ module.title }}</a></h2>
+    <p>{{ module.summary }}</p></div><span aria-hidden="true">→</span></article>
+{% empty %}<p>No published modules yet.</p>{% endfor %}
+</section>
+{% endblock %}
+

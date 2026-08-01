@@ -1,0 +1,18 @@
+{% extends "learning/base.html" %}
+{% block title %}Private check-in — Clearpath{% endblock %}
+{% block content %}
+<section class="form-page"><p class="eyebrow">Private reflection</p><h1>A one-minute check-in</h1>
+  <p>This is not a screening or diagnostic tool. Use broad ratings and avoid sensitive detail.</p>
+  <form method="post" class="check-in-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}<fieldset {% if field.errors %}aria-invalid="true"{% endif %}>
+      <legend>{{ field.label }}</legend>{{ field }}
+      {% if field.help_text %}<p class="help" id="{{ field.id_for_label }}-help">{{ field.help_text }}</p>{% endif %}
+      {% if field.errors %}<div class="error" role="alert">{{ field.errors }}</div>{% endif %}
+    </fieldset>{% endfor %}
+    <button class="button" type="submit">Save private check-in</button>
+  </form>
+</section>
+{% endblock %}
+

@@ -1,0 +1,43 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A privacy-conscious health-awareness learning prototype.">
+  <title>{% block title %}Clearpath{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'learning/app.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="Clearpath home">
+      <span aria-hidden="true">C/</span> Clearpath
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="{% url 'home' %}">About</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'library' %}">Library</a>
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}<button class="link-button" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a class="button compact" href="{% url 'login' %}">Sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+  {% if messages %}
+    <div class="messages" role="status" aria-live="polite">
+      {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+    </div>
+  {% endif %}
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer>
+    <p><strong>Education, not diagnosis.</strong> Clearpath does not provide medical advice,
+      emergency support, or treatment recommendations.</p>
+    <p>If you may be in danger or need urgent care, contact local emergency services or a
+      qualified health professional.</p>
+  </footer>
+</body>
+</html>
+

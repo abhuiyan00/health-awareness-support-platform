@@ -1,0 +1,14 @@
+Clearpath is a clean-room reconstruction of HASTP (Health Awareness System), a
+university capstone written by the same author, who has confirmed sole
+authorship of the original system and the right to publish it.
+
+It is a rewrite rather than a re-release. No original application code, SQLite
+data, profile images, uploaded media, credentials, or generated static output is
+included — the original was student-era work whose security and privacy handling
+this version deliberately does not inherit. What carries across is the problem,
+the requirements, and the design history.
+
+The small seeded learning modules paraphrase and link to public educational
+sources. Those sources are not bundled and remain subject to their publishers'
+terms. Product and medical suitability are explicitly outside the MIT software
+licence.

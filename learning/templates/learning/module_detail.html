@@ -1,0 +1,17 @@
+{% extends "learning/base.html" %}
+{% block title %}{{ module.title }} — Clearpath{% endblock %}
+{% block content %}
+<article class="reading">
+  <p class="eyebrow">Educational module</p><h1>{{ module.title }}</h1>
+  <p class="lede">{{ module.summary }}</p>
+  <div class="prose">{{ module.body|linebreaks }}</div>
+  <aside><h2>Source and boundary</h2><p>This short interpretation is general education, not
+    individualized medical advice. Read the source and speak with a qualified professional
+    about personal concerns.</p><p><a class="text-link" href="{{ module.source_url }}"
+    rel="noopener noreferrer">{{ module.source_label }}</a></p></aside>
+  <form action="{% url 'mark-complete' module.slug %}" method="post">
+    {% csrf_token %}<button class="button" type="submit">{% if is_complete %}Already complete{% else %}Mark complete{% endif %}</button>
+  </form>
+</article>
+{% endblock %}
+

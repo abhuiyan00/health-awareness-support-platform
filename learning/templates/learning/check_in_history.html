@@ -1,0 +1,13 @@
+{% extends "learning/base.html" %}
+{% block title %}Check-in history — Clearpath{% endblock %}
+{% block content %}
+<section class="page-head"><p class="eyebrow">Private history</p><h1>Your recent reflections</h1>
+  <p>Only the latest 30 entries are shown. This prototype does not export or share them.</p></section>
+<section class="history">
+{% for item in check_ins %}<article><time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"j M Y, H:i" }}</time>
+  <dl class="scores"><div><dt>Energy</dt><dd>{{ item.energy }}/5</dd></div><div><dt>Focus</dt><dd>{{ item.focus }}/5</dd></div><div><dt>Rest</dt><dd>{{ item.sleep_quality }}/5</dd></div></dl>
+  {% if item.note %}<p>{{ item.note }}</p>{% endif %}</article>
+{% empty %}<p>No check-ins yet.</p>{% endfor %}
+</section>
+{% endblock %}
+
