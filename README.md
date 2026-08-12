@@ -103,17 +103,28 @@ This is an independent 2026 reconstruction of HASTP, a university capstone by
 the same author, who holds sole authorship of the original system and the right
 to publish it.
 
-Authorship settles ownership, not quality, so the rewrite still stands on its
-own. None of the original implementation, user data, media, or database was
-carried over, and nothing here should be read as a claim that the student-era
-application had these controls — it did not, which is why this version exists.
-The requirements and the design history are what carried across.
-See [NOTICE](NOTICE).
-
-## Licence
-
-The reconstruction is available under the [MIT License](LICENSE). Linked health
-resources retain their publishers' terms and are not redistributed here.
+The current implementation, user data, media, and database are independent of
+the capstone materials. The retained requirements and design history inform the
+educational scope without making claims about any earlier application. See
+[NOTICE](NOTICE).
 
 Current framework, security, accessibility, and health-information guidance is
 recorded in [engineering references](docs/engineering-references.md).
+
+## Technology
+
+- **Django** — `health_platform/` and `learning/` provide server-rendered routes, authenticated ownership boundaries, form validation, and response security settings.
+- **SQLite** — the local default in `health_platform/settings.py` supports a disposable development demonstration without committing user state.
+- **Gunicorn** — `requirements.txt` includes the production WSGI server for deployment-oriented execution outside Django's development server.
+- **Playwright** — `tools/capture_visuals.py` drives the application to reproduce the committed visual captures from a real local run.
+
+## Skills demonstrated
+
+- Building privacy-aware, server-rendered workflows with account-scoped data access.
+- Applying security defaults such as CSRF protection, security headers, and safe session handling.
+- Stating medical and product limits alongside source-labelled educational content.
+- Automating visual evidence from an operating application rather than a mock-up.
+
+## License
+
+MIT ([`LICENSE`](LICENSE)); clean-room provenance, source-attribution, and medical-suitability boundaries are in [`NOTICE`](NOTICE).
